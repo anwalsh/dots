@@ -8,6 +8,7 @@
       - unzip
       - ansible-lint
       - ripgrep
+      - tree-sitter-cli
     state: present
 - name: "Neovim | MacOSX | Install"
   community.general.homebrew:

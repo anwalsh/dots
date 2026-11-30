@@ -71,7 +71,7 @@ function M.icon(sign, len)
 end
 
 function M.foldtext()
-    local ok = pcall(vim.treesitter.get_parser, vim.api.nvim_get_current_buf())
+    local ok = vim.treesitter.get_parser(0, nil, { error = false }) ~= nil
     local ret = ok and vim.treesitter.foldtext and vim.treesitter.foldtext()
     if not ret or type(ret) == "string" then
         ret = { { vim.api.nvim_buf_get_lines(0, vim.v.lnum - 1, vim.v.lnum, false)[1], {} } }
@@ -156,9 +156,7 @@ function M.foldexpr()
     -- checking if treesitter is available (it won't)
     if vim.bo[buf].filetype == "" then return "0" end
 
-    local ok = pcall(vim.treesitter.get_parser, buf)
-
-    if ok then return vim.treesitter.foldexpr() end
+    if vim.treesitter.get_parser(buf, nil, { error = false }) then return vim.treesitter.foldexpr() end
 
     -- no parser available, so mark it as skip
     -- in the next tick, all skip marks will be reset

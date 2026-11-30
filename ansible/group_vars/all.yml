@@ -2,9 +2,10 @@ default_roles:
   - 1password
   # - aerospace
   - alfred
-  - alt-tab
+  # - alt-tab
   - ant
   - bat
+  - bettercmdtab
   - chrome
   - claude
   - cleanshot
@@ -58,6 +59,7 @@ default_roles:
   - raindropio
   - raycast
   - readdle-spark
+  - rex
   - ruby
   - rust
   - signal

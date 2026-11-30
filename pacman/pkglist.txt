@@ -257,6 +257,7 @@ timeshift
 tlp
 tmux
 tree
+tree-sitter-cli
 ttf-bitstream-vera
 ttf-dejavu
 ttf-droid

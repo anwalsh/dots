@@ -16,6 +16,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
             vim.system({ "make" }, { cwd = ev.data.path }):wait()
         end
         if name == "nvim-treesitter" then
+            if not ev.data.active then vim.cmd.packadd("nvim-treesitter") end
             vim.cmd("TSUpdate")
         end
         if name == "LuaSnip" then

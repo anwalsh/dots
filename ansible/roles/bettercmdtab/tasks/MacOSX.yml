@@ -1,0 +1,4 @@
+- name: "BetterCmdTab | MacOSX | Install BetterCmdTab"
+  community.general.homebrew_cask:
+    name: bettercmdtab
+    state: present

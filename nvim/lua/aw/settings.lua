@@ -42,7 +42,7 @@ return {
         "javascript",
         "json",
         "jsdoc",
-        "jsonc",
+        -- jsonc files use the json parser
         "jq",
         "julia",
         "latex",
@@ -55,7 +55,7 @@ return {
         "markdown_inline",
         "ninja",
         "nix",
-        "norg",
+        -- "norg", -- no longer in nvim-treesitter; neorg installs its own parser
         -- "org",
         "php",
         "python",

@@ -21,12 +21,27 @@ end, { desc = "Delete Buffer" })
 vim.keymap.set("n", "<leader>bD", function() require("mini.bufremove").delete(0, true) end, { desc = "Delete Buffer (Force)" })
 
 -- Comment.nvim
+local comment_ft = require("Comment.ft")
 require("Comment").setup({
     opleader = { line = "gc", block = "gb" },
     mappings = { basic = true, extra = true },
     toggler = { line = "gcc", block = "gbc" },
+    -- Comment.nvim's ft.calculate assumes vim.treesitter.get_parser throws when no
+    -- parser exists, but since nvim 0.12 it returns nil, which silently breaks
+    -- commenting in any buffer without a parser. A nil return from pre_hook falls
+    -- through to that same ft.calculate, so resolve the commentstring fully here:
+    -- treesitter when a parser exists, else the plugin's ft table, else the
+    -- buffer's native 'commentstring' (set per language by its ftplugin).
+    pre_hook = function(ctx)
+        if vim.treesitter.get_parser(0, nil, { error = false }) then return comment_ft.calculate(ctx) end
+        local cstr = comment_ft.get(vim.bo.filetype, ctx.ctype)
+        if cstr then return cstr end
+        if ctx.ctype == require("Comment.utils").ctype.linewise and vim.bo.commentstring ~= "" then
+            return vim.bo.commentstring
+        end
+        vim.notify(vim.bo.filetype .. " doesn't support block comments!", vim.log.levels.WARN)
+    end,
 })
-local comment_ft = require("Comment.ft")
 comment_ft.set("lua", { "--%s", "--[[%s]]" })
 
 -- Autopairs

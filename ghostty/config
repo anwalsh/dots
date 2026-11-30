@@ -40,3 +40,10 @@ keybind = ctrl+a>z=toggle_split_zoom
 keybind = ctrl+a>e=equalize_splits
 
 keybind = cmd+t=toggle_quick_terminal
+
+# Other shortcuts
+keybind = cmd+shift+p=toggle_command_palette
+keybind = cmd+alt+i=inspector:toggle
+
+## Ref: https://github.com/ghostty-org/ghostty/discussions/12842#discussioncomment-17314801
+keybind = cmd+c=copy_to_clipboard:plain

@@ -1,0 +1,8 @@
+# Rex is in beta and not installable programmatically; install it manually.
+- name: "🦖 Rex | Deploy Configuration"
+  ansible.builtin.file:
+    src: '{{ dots }}/rex'
+    dest: '{{ home }}/.config/rex'
+    owner: '{{ user }}'
+    group: '{{ group }}'
+    state: link
