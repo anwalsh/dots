@@ -1,5 +1,6 @@
 - name: "Neovim | MacOSX | Dependencies"
   community.general.homebrew:
+    tasks:
     name:
       - cmake
       - curl
